@@ -35,6 +35,18 @@ EcoSort AI is a real-time, desktop-based waste classification system designed fo
 
 ---
 
+## 📊 Model Performance & Dataset
+
+The model is fine-tuned on a **combined dataset of 11,150 images across 19 unified categories** (merging `RealWaste` and `balanced_waste_images`), achieving **88.97% validation accuracy** at Epoch 3.
+
+### Combined Dataset Distribution (19 Classes)
+![EcoSort AI Combined Dataset Distribution](docs/assets/dataset_distribution.png)
+
+### Training & Validation Curves (ResNet18)
+![EcoSort AI Training Curves](docs/assets/training_curves.png)
+
+---
+
 ## 🛠️ Installation & Setup
 
 Ensure you have **Python 3.10+** installed on your system.
