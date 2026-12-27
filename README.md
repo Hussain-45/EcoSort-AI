@@ -58,15 +58,15 @@ pip install -r requirements.txt
 ```
 
 ### 3. Run the Training Pipeline (Optional)
-If you want to re-train or fine-tune the ResNet18 model on the RealWaste dataset, ensure the `RealWaste/` folder exists and run:
+If you want to re-train or fine-tune the ResNet18 model on the RealWaste dataset, ensure the `data/RealWaste/` folder exists and run:
 ```powershell
-python train.py
+python src/train.py
 ```
-*This script fixes subset splitting transforms, applies `ColorJitter` data augmentations to adapt to webcam lighting, trains for 5 epochs on CPU/GPU, and saves weights to `best_waste_model.pth`.*
+*This script fixes subset splitting transforms, applies `ColorJitter` data augmentations to adapt to webcam lighting, trains for 5 epochs on CPU/GPU, and saves weights to `models/best_waste_model.pth`.*
 
 ### 4. Launch the Webcam Classifier Console
 ```powershell
-python live_detector.py
+python src/live_detector.py
 ```
 
 ---
@@ -80,12 +80,14 @@ python live_detector.py
 
 ## 📁 Codebase Directory Map
 
-* **`live_detector.py`**: Main desktop application. Contains the OpenCV GUI loop, background threading, temporal smoothing state machine, and HUD rendering logic.
-* **`train.py`**: Model training script. Implements the custom `SubsetWrapper` for clean data augmentation splits.
-* **`app.py`**: Fallback Streamlit-based web console for manual static image uploads.
+* **`src/live_detector.py`**: Main desktop application. Contains the OpenCV GUI loop, background threading, temporal smoothing state machine, and HUD rendering logic.
+* **`src/train.py`**: Model training script. Implements the custom `SubsetWrapper` for clean data augmentation splits.
+* **`src/app.py`**: Fallback Streamlit-based web console for manual static image uploads.
+* **`src/dataset_analyzer.py`**: Helper script to scan and check the integrity of dataset files.
+* **`data/`**: Datasets (`RealWaste/` and `balanced_waste_images/`).
+* **`models/`**: Trained model weights (`best_waste_model.pth`, automatically loaded on startup).
+* **`outputs/`**: Generated training curves and artifacts (`training_curves.png`).
 * **`requirements.txt`**: Declares required Python libraries (`torch`, `torchvision`, `opencv-python`, `streamlit`, `matplotlib`, `pandas`, `pillow`).
-* **`best_waste_model.pth`**: Trained model weights (automatically loaded on startup).
-* **`dataset_analyzer.py`**: Helper script to scan and check the integrity of dataset files.
 
 ---
 

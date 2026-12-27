@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoSort AI — Waste &amp; E-Waste Classification Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="dashboard">
+    <!-- Top Hero Bar -->
+    <header class="hero-bar gsap-reveal">
+      <div class="hero-left">
+        <div class="brand-mark">♻️</div>
+        <div>
+          <h1 class="hero-title">EcoSort AI Command Console</h1>
+          <p class="hero-subtitle">Real-world waste &amp; e-waste classification across 19 unified categories</p>
+        </div>
+      </div>
+      <div class="hero-right">
+        <nav class="nav-tabs" role="tablist" aria-label="Dashboard Views">
+          <button id="tabScannerBtn" class="nav-tab active" type="button" role="tab" aria-selected="true">Scanner</button>
+          <button id="tabAnalyticsBtn" class="nav-tab" type="button" role="tab" aria-selected="false">Analytics &amp; Model</button>
+        </nav>
+        <span id="statusPill" class="status-pill">Loading model status…</span>
+        <button id="resetStatsBtn" class="btn-ghost" type="button">Reset Stats</button>
+      </div>
+    </header>
+
+    <!-- View 1: Scanner (Primary Focus) -->
+    <div id="viewScanner" class="view-pane">
+    <!-- 4-Column KPI Strip -->
+    <section class="kpi-grid gsap-reveal" aria-label="Session Statistics">
+      <div class="kpi-card">
+        <span class="kpi-label">Total Scans</span>
+        <span id="kpiTotal" class="kpi-value">0</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Recyclables Sorted</span>
+        <span id="kpiRecyclable" class="kpi-value accent-blue">0</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Compostables Sorted</span>
+        <span id="kpiCompost" class="kpi-value accent-green">0</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Diversion Rate</span>
+        <span id="kpiDiversion" class="kpi-value accent-amber">0%</span>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Workspace -->
+    <main class="main-grid">
+      <!-- Left: Scanner Input -->
+      <section class="panel-card gsap-reveal">
+        <div class="panel-header">
+          <h2 class="panel-title">📸 Scanner Input Console</h2>
+          <div class="mode-toggle" role="tablist">
+            <button id="modeUploadBtn" class="toggle-btn active" type="button" role="tab" aria-selected="true">Upload</button>
+            <button id="modeCameraBtn" class="toggle-btn" type="button" role="tab" aria-selected="false">Live Camera</button>
+          </div>
+        </div>
+
+        <!-- Upload Area -->
+        <div id="uploadPane" class="input-pane">
+          <label id="dropZone" class="drop-zone" for="fileInput">
+            <input id="fileInput" type="file" accept="image/*" hidden />
+            <div id="dropPlaceholder" class="drop-placeholder">
+              <div class="drop-icon">⬆️</div>
+              <p class="drop-title">Drop a waste or e-waste image here</p>
+              <p class="drop-sub">or click to browse (JPG, PNG, WEBP)</p>
+            </div>
+            <img id="previewImg" class="preview-img hidden" alt="Selected waste item preview" />
+          </label>
+          <div class="action-row">
+            <button id="analyzeBtn" class="btn-primary" type="button" disabled>Classify Image</button>
+            <button id="clearBtn" class="btn-ghost" type="button">Clear</button>
+          </div>
+        </div>
+
+        <!-- Camera Area -->
+        <div id="cameraPane" class="input-pane hidden">
+          <div class="camera-wrap">
+            <video id="cameraVideo" autoplay playsinline muted></video>
+            <canvas id="cameraCanvas" hidden></canvas>
+          </div>
+          <div class="action-row">
+            <button id="captureBtn" class="btn-primary" type="button">Capture &amp; Classify</button>
+            <button id="stopCamBtn" class="btn-ghost" type="button">Stop Camera</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Classification Results / Sorting Reference -->
+      <section class="panel-card gsap-reveal">
+        <div class="panel-header">
+          <h2 class="panel-title">🎯 Classification &amp; Sorting Guide</h2>
+          <span id="resultBadge" class="badge-muted">Awaiting Scan</span>
+        </div>
+
+        <!-- Idle Reference Grid -->
+        <div id="emptyState" class="empty-state">
+          <p class="muted-text">All <strong>19 unified classes</strong> mapped to their target disposal stream:</p>
+          <div class="ref-grid">
+            <div class="ref-tile border-blue">
+              <div class="ref-title accent-blue">♻️ Recycle (Blue)</div>
+              <div class="ref-items">Cardboard · Paper · Plastic · Metal</div>
+            </div>
+            <div class="ref-tile border-yellow">
+              <div class="ref-title accent-yellow">🫙 Glass Bin</div>
+              <div class="ref-items">Glass Bottles &amp; Jars</div>
+            </div>
+            <div class="ref-tile border-green">
+              <div class="ref-title accent-green">🌱 Compost / Yard</div>
+              <div class="ref-items">Food Organics · Vegetation</div>
+            </div>
+            <div class="ref-tile border-orange">
+              <div class="ref-title accent-orange">🔌 E-Waste (Orange)</div>
+              <div class="ref-items">Keyboard · Mouse · Mobile · PCB · Player · Printer · Microwave · TV · Washing Machine</div>
+            </div>
+            <div class="ref-tile border-red">
+              <div class="ref-title accent-red">⚠️ Hazardous (Red)</div>
+              <div class="ref-items">Battery Drop-Off</div>
+            </div>
+            <div class="ref-tile border-purple">
+              <div class="ref-title accent-purple">👕 Donation / Trash</div>
+              <div class="ref-items">Textile Trash · Miscellaneous Trash</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prediction Output -->
+        <div id="resultState" class="result-state hidden">
+          <div id="lowConfWarn" class="low-conf-warn hidden">
+            ⚠️ Low confidence — try holding the item closer with better lighting, or check the Top 3 matches below.
+          </div>
+          <div class="result-top">
+            <h3 id="predTitle" class="pred-title">—</h3>
+            <span id="predConf" class="pred-conf">0%</span>
+          </div>
+          <div id="binBox" class="bin-box">ROUTE TO: —</div>
+
+          <div class="top3-wrap">
+            <div class="section-label">Top 3 Predictions</div>
+            <div id="top3Bars" class="top3-bars"></div>
+          </div>
+
+          <div class="directives-wrap">
+            <div class="section-label">Sorting Directives</div>
+            <ul id="directivesList" class="directives-list"></ul>
+          </div>
+
+          <div id="impactBox" class="impact-box"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Recent Scan History Strip -->
+    <section class="panel-card gsap-reveal">
+      <div class="panel-header">
+        <h2 class="panel-title">🕒 Recent Scan History</h2>
+        <span id="historyCount" class="badge-muted">0 recent</span>
+      </div>
+      <div id="historyStrip" class="history-strip">
+        <div class="history-empty">No scans yet — classify an item above to build your session history.</div>
+      </div>
+    </section>
+    </div>
+
+    <!-- View 2: Analytics & Model Info -->
+    <div id="viewAnalytics" class="view-pane hidden">
+    <section class="analytics-grid">
+      <div class="panel-card gsap-reveal">
+        <div class="panel-header">
+          <h2 class="panel-title">📊 Combined Dataset Distribution</h2>
+          <span id="datasetMeta" class="badge-muted">11,150 images · 19 classes</span>
+        </div>
+        <div id="distChart" class="dist-chart"></div>
+      </div>
+
+      <div class="panel-card gsap-reveal">
+        <div class="panel-header">
+          <h2 class="panel-title">📈 Model Training Curves</h2>
+          <span class="badge-muted">ResNet18 · 88.97% Val Acc</span>
+        </div>
+        <div class="curves-wrap">
+          <img id="curvesImg" src="/outputs/training_curves.png" alt="Training loss and accuracy curves" class="curves-img" />
+        </div>
+      </div>
+    </section>
+    </div>
+  </div>
+
+  <script src="/vendor/gsap/gsap.min.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

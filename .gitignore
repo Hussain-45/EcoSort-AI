@@ -3,8 +3,10 @@
 venv/
 ENV/
 
-# Local Dataset (RealWaste folder is too large for GitHub)
+# Local Datasets (too large for GitHub)
+data/
 RealWaste/
+balanced_waste_images/
 realwaste_dataset/
 
 # Python Cache
